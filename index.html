@@ -253,40 +253,13 @@
   <footer class="footer-tvu py-4 text-center">
     <div class="container">
       <p class="fw-bold mb-1 text-white">TRƯỜNG ĐẠI HỌC TRÀ VINH - KHOA CÔNG NGHỆ THÔNG TIN</p>
-      <p class="small mb-1 opacity-75">Đồ án Cơ sở ngành: Tìm hiểu và ứng dụng Bootstrap trong thiết kế giao diện Web Responsive</p>
+      <p class="small mb-1">Đồ án Cơ sở ngành: Tìm hiểu và ứng dụng Bootstrap trong thiết kế giao diện Web Responsive</p>
       <p class="small mb-0 text-warning fw-semibold">Sinh viên thực hiện: Nguyễn Quốc Nam (110124128) - Lớp DA24TTC - GVHD: TS. Đoàn Phước Miền</p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    (function () {
-      const htmlEl = document.documentElement;
-      const toggleBtn = document.getElementById("themeToggleBtn");
-      const themeIcon = document.getElementById("themeIcon");
-      const themeText = document.getElementById("themeText");
-
-      function applyTheme(theme) {
-        htmlEl.setAttribute("data-bs-theme", theme);
-        try { localStorage.setItem("tvu_bs_theme", theme); } catch (e) {}
-        if (themeIcon && themeText) {
-          themeIcon.className = theme === "dark" ? "bi bi-sun-fill text-warning" : "bi bi-moon-stars-fill";
-          themeText.textContent = theme === "dark" ? "Sáng" : "Tối";
-        }
-      }
-
-      let saved = "light";
-      try { saved = localStorage.getItem("tvu_bs_theme") || "light"; } catch (e) {}
-      applyTheme(saved);
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          const next = htmlEl.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
-          applyTheme(next);
-        });
-      }
-    })();
-
-  </script>
+  <script src="scr/JS/main.js"></script>
+  
 </body>
 </html>

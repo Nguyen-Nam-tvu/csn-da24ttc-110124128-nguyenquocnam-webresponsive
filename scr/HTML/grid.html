@@ -183,7 +183,7 @@
           <h2 class="section-heading">2. Thực hành mô hình lưới đáp ứng đa thiết bị</h2>
           <div class="content-card">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <span class="small fw-semibold">Tổ hợp lớp: <code>.col-12 .col-md-6 .col-lg-3</code> (1 cột Mobile &rarr; 2 cột Tablet &rarr; 4 cột Desktop)</span>
+              <span class="small fw-semibold"><span id="gridPresetDesc">Tổ hợp lớp: <code>.col-12 .col-md-6 .col-lg-3</span></code> (1 cột Mobile &rarr; 2 cột Tablet &rarr; 4 cột Desktop)</span>
               <div class="btn-group btn-group-sm" role="group" aria-label="Chọn cấu hình lưới">
                 <button type="button" class="btn btn-outline-primary active" onclick="setGridPreset('col-12 col-md-6 col-lg-3', this)">4 Cột (lg-3)</button>
                 <button type="button" class="btn btn-outline-primary" onclick="setGridPreset('col-12 col-md-4', this)">3 Cột (md-4)</button>
@@ -243,39 +243,14 @@
   <footer class="footer-tvu py-4 text-center">
     <div class="container">
       <p class="fw-bold mb-1 text-white">TRƯỜNG ĐẠI HỌC TRÀ VINH - KHOA CÔNG NGHỆ THÔNG TIN</p>
-      <p class="small mb-1 opacity-75">Đồ án Cơ sở ngành: Tìm hiểu và ứng dụng Bootstrap trong thiết kế giao diện Web Responsive</p>
+      <p class="small mb-1">Đồ án Cơ sở ngành: Tìm hiểu và ứng dụng Bootstrap trong thiết kế giao diện Web Responsive</p>
       <p class="small mb-0 text-warning fw-semibold">Sinh viên thực hiện: Nguyễn Quốc Nam (110124128) - Lớp DA24TTC - GVHD: TS. Đoàn Phước Miền</p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../JS/main.js"></script>
   <script>
-    (function () {
-      const htmlEl = document.documentElement;
-      const toggleBtn = document.getElementById("themeToggleBtn");
-      const themeIcon = document.getElementById("themeIcon");
-      const themeText = document.getElementById("themeText");
-
-      function applyTheme(theme) {
-        htmlEl.setAttribute("data-bs-theme", theme);
-        try { localStorage.setItem("tvu_bs_theme", theme); } catch (e) {}
-        if (themeIcon && themeText) {
-          themeIcon.className = theme === "dark" ? "bi bi-sun-fill text-warning" : "bi bi-moon-stars-fill";
-          themeText.textContent = theme === "dark" ? "Sáng" : "Tối";
-        }
-      }
-
-      let saved = "light";
-      try { saved = localStorage.getItem("tvu_bs_theme") || "light"; } catch (e) {}
-      applyTheme(saved);
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          const next = htmlEl.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
-          applyTheme(next);
-        });
-      }
-    })();
 
     function updateViewportInspector() {
       const w = window.innerWidth;
@@ -308,9 +283,18 @@
         item.className = cls + " grid-item";
         item.querySelector(".grid-demo-cell").textContent = "Khối " + (idx + 1) + " (" + shortCls + ")";
       });
+      const descMap = {
+        "col-12 col-md-6 col-lg-3": "Tổ hợp lớp: <code>.col-12 .col-md-6 .col-lg-3</code> (1 cột Mobile → 2 cột Tablet → 4 cột Desktop)",
+        "col-12 col-md-4": "Tổ hợp lớp: <code>.col-12 .col-md-4</code> (1 cột Mobile → 3 cột Tablet & Desktop)",
+        "col-12 col-md-6": "Tổ hợp lớp: <code>.col-12 .col-md-6</code> (1 cột Mobile → 2 cột Tablet & Desktop)"
+      };
+      const descEl = document.getElementById("gridPresetDesc");
+      if (descEl && descMap[cls]) {
+        descEl.innerHTML = descMap[cls];
+      }
       const codeBox = document.getElementById("gridCodeBox");
       if (codeBox) {
-        codeBox.textContent = '<div class="row g-3">\n  <div class="' + cls + '">Khối 1</div>\n  <div class="' + cls + '">Khối 2</div>\n</div>';
+        codeBox.textContent = '<div class="row g-3">\n  <div class="' + cls + '">Khối 1</div>\n  <div class="' + cls + '">Khối 2</div>\n  <div class="' + cls + '">Khối 3</div>\n  <div class="' + cls + '">Khối 4</div>\n</div>';
       }
     };
 

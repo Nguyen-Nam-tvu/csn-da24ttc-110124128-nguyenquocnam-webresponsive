@@ -11,9 +11,9 @@
   --tvu-surface-tint: #eff6ff;
   --tvu-border: #cbd5e1;
   --tvu-border-strong: #94a3b8;
-  --tvu-text: #090d16;
-  --tvu-text-secondary: #0f172a;
-  --tvu-text-muted: #1e293b;
+  --tvu-text: #0f172a;
+  --tvu-text-secondary: #334155;
+  --tvu-text-muted: #475569;
   --tvu-heading: #002b6b;
   --tvu-code-bg: #090d16;
   --tvu-code-text: #fef08a;
@@ -36,9 +36,9 @@
   --tvu-surface-tint: rgba(59, 130, 246, 0.14);
   --tvu-border: #334155;
   --tvu-border-strong: #475569;
-  --tvu-text: #ffffff;
-  --tvu-text-secondary: #f8fafc;
-  --tvu-text-muted: #e2e8f0;
+  --tvu-text: #f8fafc;
+  --tvu-text-secondary: #e2e8f0;
+  --tvu-text-muted: #cbd5e1;
   --tvu-heading: #93c5fd;
   --tvu-code-bg: #020617;
   --tvu-code-text: #fef08a;
@@ -55,32 +55,30 @@ html {
 
 body {
   background-color: var(--tvu-bg);
-  color: var(--tvu-text) !important;
+  color: var(--tvu-text);
   font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   font-weight: 500;
-  line-height: 1.72;
+  line-height: 1.7;
   letter-spacing: -0.003em;
+  overflow-x: hidden;
   transition: background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1), color 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   letter-spacing: -0.015em;
-  font-weight: 800 !important;
-  color: var(--tvu-text) !important;
-}
-
-p, li, td, th, label, .form-control, .form-select {
-  font-size: 1.04rem;
-  font-weight: 500;
+  font-weight: 800;
   color: var(--tvu-text);
 }
 
+p, li, td, th, label, .form-control, .form-select {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
 .small, small {
-  font-size: 0.98rem !important;
-  font-weight: 500 !important;
-  line-height: 1.65 !important;
-  color: var(--tvu-text-secondary) !important;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .text-muted, .text-secondary {
@@ -90,14 +88,15 @@ p, li, td, th, label, .form-control, .form-select {
 
 code {
   font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.94em;
+  font-size: 0.9em;
   font-weight: 700;
   color: var(--tvu-primary-bright);
   background-color: var(--tvu-surface-tint);
-  padding: 0.18rem 0.45rem;
+  padding: 0.15rem 0.42rem;
   border-radius: 6px;
 }
 
+/* Navbar: keep all items crisp on a single line at >= 992px */
 .navbar-tvu {
   background: var(--tvu-nav-grad);
   border-bottom: 3px solid var(--tvu-accent);
@@ -105,24 +104,25 @@ code {
 }
 
 .navbar-tvu .navbar-brand {
-  font-size: 1.12rem;
+  font-size: 1.02rem;
   letter-spacing: 0.2px;
   color: #ffffff !important;
+  white-space: nowrap;
 }
 
 .navbar-tvu .nav-link {
-  color: rgba(255, 255, 255, 0.86) !important;
-  font-weight: 600;
-  font-size: 1.0rem;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 0.92rem;
   font-weight: 700;
-  padding: 0.5rem 0.9rem !important;
+  padding: 0.45rem 0.65rem !important;
   border-radius: 8px;
+  white-space: nowrap;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navbar-tvu .nav-link:hover {
   color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.14);
   transform: translateY(-1px);
 }
 
@@ -131,6 +131,25 @@ code {
   background-color: var(--tvu-accent);
   font-weight: 700;
   box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+}
+
+/* High-contrast theme toggle button in both Light and Dark Mode */
+#themeToggleBtn {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  white-space: nowrap;
+}
+
+#themeToggleBtn:hover,
+#themeToggleBtn:focus-visible {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.navbar-tvu .btn-warning {
+  white-space: nowrap;
 }
 
 .sidebar-sticky {
@@ -146,7 +165,7 @@ code {
 
 .sidebar-title {
   color: var(--tvu-heading);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -160,8 +179,8 @@ code {
   border: none;
   border-radius: 9px !important;
   margin-bottom: 0.3rem;
-  padding: 0.68rem 0.9rem;
-  font-size: 1.0rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--tvu-text);
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -180,6 +199,7 @@ code {
   box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
 }
 
+/* Hero Banner: guaranteed high contrast on blue gradient */
 .hero-banner {
   background: var(--tvu-hero-grad);
   color: #ffffff !important;
@@ -187,13 +207,23 @@ code {
   padding: 2rem;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 12px 32px rgba(0, 40, 104, 0.18);
 }
 
 .hero-banner h1,
 .hero-banner p {
   color: #ffffff !important;
+}
+
+.hero-banner .kpi-badge,
+.hero-banner .kpi-badge .small,
+.hero-banner .kpi-badge small {
+  color: #f8fafc !important;
+}
+
+.hero-banner .kpi-badge .text-warning {
+  color: #fde047 !important;
 }
 
 .hero-banner::after {
@@ -219,7 +249,7 @@ code {
 }
 
 .content-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--tvu-shadow-hover);
   border-color: var(--tvu-border-strong);
 }
@@ -240,8 +270,8 @@ code {
 }
 
 .section-heading {
-  color: var(--tvu-heading);
-  font-size: 1.35rem;
+  color: var(--tvu-heading) !important;
+  font-size: 1.3rem;
   font-weight: 800;
   position: relative;
   padding-left: 0.9rem;
@@ -266,10 +296,12 @@ code {
   padding: 0.9rem 1.15rem;
   border-radius: 10px;
   font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.65;
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .viewport-bar {
@@ -287,8 +319,8 @@ code {
   font-size: 0.78rem;
   font-weight: 700;
   background-color: rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   transition: all 0.22s ease;
 }
 
@@ -296,7 +328,7 @@ code {
   background-color: var(--tvu-accent);
   color: #0f172a;
   border-color: #ffffff;
-  transform: scale(1.08);
+  transform: scale(1.06);
   box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
 }
 
@@ -347,10 +379,33 @@ code {
 
 .kpi-badge {
   background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 11px;
   padding: 0.65rem 0.9rem;
   color: #ffffff;
+}
+
+/* Carousel showcase on components.html */
+.carousel-tvu {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--tvu-border);
+}
+
+.carousel-tvu .carousel-slide-panel {
+  min-height: 210px;
+  padding: 2rem 3.5rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.carousel-tvu .carousel-slide-panel h5,
+.carousel-tvu .carousel-slide-panel p {
+  color: #ffffff !important;
 }
 
 .page-nav-bottom {
@@ -362,14 +417,27 @@ code {
   box-shadow: var(--tvu-shadow-sm);
 }
 
+/* Footer: high contrast white & amber text on dark blue gradient */
 .footer-tvu {
   background: var(--tvu-nav-grad);
-  color: #e2e8f0;
+  color: #f1f5f9 !important;
   border-top: 4px solid var(--tvu-accent);
   margin-top: 3.5rem;
 }
 
-/* Force Dark Mode Harmony on any Bootstrap utility classes */
+.footer-tvu p {
+  color: #e2e8f0 !important;
+}
+
+.footer-tvu .text-white {
+  color: #ffffff !important;
+}
+
+.footer-tvu .text-warning {
+  color: #fde047 !important;
+}
+
+/* Force Dark Mode Harmony on Bootstrap utility classes */
 [data-bs-theme="dark"] .bg-light,
 [data-bs-theme="dark"] .bg-white {
   background-color: var(--tvu-surface-subtle) !important;
@@ -378,11 +446,6 @@ code {
 
 [data-bs-theme="dark"] .text-dark {
   color: var(--tvu-text) !important;
-}
-
-[data-bs-theme="dark"] .text-muted,
-[data-bs-theme="dark"] .text-secondary {
-  color: var(--tvu-text-muted) !important;
 }
 
 [data-bs-theme="dark"] .text-primary {
@@ -410,5 +473,8 @@ code {
 @media (max-width: 767.98px) {
   .hero-banner {
     padding: 1.35rem 1.1rem !important;
+  }
+  .carousel-tvu .carousel-slide-panel {
+    padding: 1.5rem 2.5rem;
   }
 }
