@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đối chứng CSS3 &amp; JavaScript Thuần (0% Bootstrap) - TVU</title>
+  <style>
+    /* ===== 1. RESET & VARIABLES (Phải tự viết thủ công khi không dùng Bootstrap) ===== */
+    :root {
+      --primary: #003380;
+      --primary-light: #1d4ed8;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ===== 2. NAVBAR & MOBILE HAMBURGER (Tự viết CSS + Media Query + JS) ===== */
+    .v-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #002255, #003380);
+      border-bottom: 3px solid var(--accent);
+      color: #ffffff;
+    }
+    .v-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      flex-wrap: wrap;
+    }
+    .v-brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .v-toggler {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .v-menu {
+      display: none;
+      width: 100%;
+      list-style: none;
+      padding: 10px 0 14px;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .v-menu.open { display: flex; }
+    .v-menu a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .v-menu a:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    @media (min-width: 992px) {
+      .v-toggler { display: none; }
+      .v-menu {
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        padding: 0;
+        align-items: center;
+      }
+    }
+
+    /* ===== 3. HERO & RESPONSIVE 3-CARD GRID (Tự tính calc() qua từng breakpoint) ===== */
+    .v-hero {
+      background: linear-gradient(135deg, #002868, #0284c7);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      margin: 24px 0;
+    }
+    .v-hero h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .v-hero p { color: #e2e8f0; margin-bottom: 16px; }
+    .v-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .v-section-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      margin: 24px 0 14px;
+    }
+    .v-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .v-col {
+      flex: 0 0 100%;
+    }
+    @media (min-width: 768px) {
+      .v-col { flex: 0 0 calc(50% - 8px); }
+    }
+    @media (min-width: 992px) {
+      .v-col { flex: 0 0 calc(33.3333% - 10.67px); }
+    }
+    .v-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .v-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .v-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .v-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary); }
+    .v-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
+    .v-btn {
+      display: inline-block;
+      background: var(--primary-light);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .v-btn:hover { background: var(--primary); }
+    .v-btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* ===== 4. FORM VALIDATION THỦ CÔNG ===== */
+    .v-form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    .v-form-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .v-field { flex: 0 0 100%; }
+    @media (min-width: 768px) {
+      .v-field.half { flex: 0 0 calc(50% - 7px); }
+    }
+    .v-field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+    .v-field input, .v-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .v-field input.is-invalid, .v-field textarea.is-invalid { border-color: var(--danger); }
+    .v-field input.is-valid, .v-field textarea.is-valid { border-color: var(--success); }
+    .v-err { color: var(--danger); font-size: 0.82rem; margin-top: 4px; display: none; }
+    .v-err.show { display: block; }
+    .v-alert-ok {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .v-alert-ok.show { display: block; }
+
+    /* ===== 5. MODAL THỦ CÔNG (Phải tự xử lý backdrop, căn giữa, phím Esc) ===== */
+    .v-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .v-modal-backdrop.open { display: flex; }
+    .v-modal {
+      background: var(--surface);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+    .v-modal-head {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v-modal-body { padding: 18px; font-size: 0.95rem; color: var(--text); }
+    .v-modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); text-align: right; }
+    .v-footer {
+      background: #002255;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 20px 16px;
+      border-top: 4px solid var(--accent);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="v-navbar">
+    <div class="container v-nav-inner">
+      <a class="v-brand" href="benchmark.html">VANILLA CSS3 + JS DEMO (0% BOOTSTRAP)</a>
+      <button class="v-toggler" id="vMenuBtn" type="button" aria-expanded="false">☰ Menu</button>
+      <ul class="v-menu" id="vMenuList">
+        <li><a href="benchmark.html">← Quay lại Trang Đối chứng</a></li>
+        <li><a href="../../index.html">Trang chủ Bootstrap 5.3</a></li>
+        <li><a href="#vForm">Biểu mẫu</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="v-hero">
+      <span class="v-badge">Bằng chứng thực nghiệm đối chứng trực tiếp</span>
+      <h1>Giao diện Responsive viết 100% bằng CSS3 &amp; JavaScript Thuần</h1>
+      <p>Trang này không nhúng bất kỳ tệp CSS/JS nào của Bootstrap. Toàn bộ Navbar thu gọn, lưới 3 thẻ đa thiết bị, hộp thoại Modal và kiểm tra hợp lệ Form đều phải tự viết thủ công.</p>
+      <button class="v-btn v-btn-outline" id="openVanillaModal" type="button">Mở Hộp thoại Modal (JS thuần)</button>
+    </section>
+
+    <h2 class="v-section-title">1. Lưới 3 thẻ Responsive viết bằng Flexbox &amp; @media thủ công</h2>
+    <div class="v-row">
+      <div class="v-col">
+        <article class="v-card">
+          <img src="../IMG/course-web.png" alt="Thiết kế Web Responsive">
+          <div class="v-card-body">
+            <div>
+              <h3>Thẻ 1: Tự tính tỷ lệ calc()</h3>
+              <p>Phải tự khai báo <code>flex: 0 0 calc(33.3333% - 10.67px)</code> trên Desktop và <code>calc(50% - 8px)</code> trên Tablet.</p>
+            </div>
+            <button class="v-btn" type="button" onclick="openModalWith('Thẻ 1: Tự tính toán Flexbox &amp; Media Query thủ công')">Xem chi tiết</button>
+          </div>
+        </article>
+      </div>
+      <div class="v-col">
+        <article class="v-card">
+          <img src="../IMG/course-js.png" alt="Tương tác JavaScript thuần">
+          <div class="v-card-body">
+            <div>
+              <h3>Thẻ 2: Tự lập trình DOM Events</h3>
+              <p>Phải tự viết hàm lắng nghe click cho nút Hamburger, Modal, Backdrop và phím <code>Escape</code>.</p>
+            </div>
+            <button class="v-btn" type="button" onclick="openModalWith('Thẻ 2: Quản lý sự kiện DOM và trạng thái mở/đóng thủ công')">Xem chi tiết</button>
+          </div>
+        </article>
+      </div>
+      <div class="v-col">
+        <article class="v-card">
+          <img src="../IMG/course-mobile.png" alt="Tối ưu di động">
+          <div class="v-card-body">
+            <div>
+              <h3>Thẻ 3: Chi phí bảo trì cao hơn</h3>
+              <p>Tổng cộng riêng một trang đơn giản này đã cần hơn 200 dòng CSS và 60 dòng JavaScript viết tay.</p>
+            </div>
+            <button class="v-btn" type="button" onclick="openModalWith('Thẻ 3: Tổng chi phí mã lệnh cao gấp nhiều lần so với Bootstrap 5.3')">Xem chi tiết</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <h2 class="v-section-title" id="vForm">2. Biểu mẫu kiểm tra hợp lệ viết bằng JavaScript Thuần</h2>
+    <div class="v-form-box">
+      <div class="v-alert-ok" id="vFormOk">Đã kiểm tra hợp lệ thành công bằng kịch bản JavaScript thuần!</div>
+      <form id="vanillaForm" novalidate>
+        <div class="v-form-grid">
+          <div class="v-field half">
+            <label for="vName">Họ và tên *</label>
+            <input type="text" id="vName" placeholder="Nhập họ tên...">
+            <div class="v-err" id="errName">Vui lòng nhập họ và tên.</div>
+          </div>
+          <div class="v-field half">
+            <label for="vEmail">Email *</label>
+            <input type="email" id="vEmail" placeholder="name@tvu.edu.vn">
+            <div class="v-err" id="errEmail">Vui lòng nhập địa chỉ email hợp lệ.</div>
+          </div>
+          <div class="v-field">
+            <label for="vNote">Nhận xét đối chiếu *</label>
+            <textarea id="vNote" rows="3" placeholder="So sánh tốc độ xây dựng giữa CSS thuần và Bootstrap 5.3..."></textarea>
+            <div class="v-err" id="errNote">Vui lòng nhập nội dung nhận xét.</div>
+          </div>
+          <div class="v-field">
+            <button class="v-btn" type="submit">Kiểm tra hợp lệ (JS thuần)</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div class="v-modal-backdrop" id="vModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="v-modal">
+      <div class="v-modal-head">
+        <strong>Hộp thoại Modal (CSS/JS Thuần)</strong>
+        <button type="button" id="vModalCloseX" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="v-modal-body" id="vModalText">
+        Hộp thoại này phải tự viết toàn bộ lớp phủ nền mờ, căn giữa Flexbox, chặn cuộn và lắng nghe phím Escape.
+      </div>
+      <div class="v-modal-foot">
+        <button class="v-btn" type="button" id="vModalCloseBtn">Đóng hộp thoại</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="v-footer">
+    Trang đối chứng CSS3 &amp; Vanilla JS thuần — Đồ án Cơ sở ngành CNTT, Trường Đại học Trà Vinh (2026)
+  </footer>
+
+  <script>
+    // 1. Mobile Hamburger toggle
+    const menuBtn = document.getElementById("vMenuBtn");
+    const menuList = document.getElementById("vMenuList");
+    menuBtn.addEventListener("click", function () {
+      const opened = menuList.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(opened));
+    });
+
+    // 2. Manual Modal open / close / backdrop / Escape key
+    const backdrop = document.getElementById("vModalBackdrop");
+    const modalText = document.getElementById("vModalText");
+    function openModalWith(msg) {
+      if (msg) modalText.innerHTML = msg;
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("openVanillaModal").addEventListener("click", function () {
+      openModalWith("Hộp thoại này phải tự viết thủ công hơn 40 dòng CSS + JS thay vì dùng 2 thuộc tính data-bs-toggle của Bootstrap 5.3.");
+    });
+    document.getElementById("vModalCloseX").addEventListener("click", closeModal);
+    document.getElementById("vModalCloseBtn").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+    });
+
+    // 3. Manual Form Validation
+    const vForm = document.getElementById("vanillaForm");
+    const vOk = document.getElementById("vFormOk");
+    vForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameEl = document.getElementById("vName");
+      const emailEl = document.getElementById("vEmail");
+      const noteEl = document.getElementById("vNote");
+      let ok = true;
+
+      const checks = [
+        [nameEl, document.getElementById("errName"), nameEl.value.trim().length > 0],
+        [emailEl, document.getElementById("errEmail"), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())],
+        [noteEl, document.getElementById("errNote"), noteEl.value.trim().length > 0]
+      ];
+      checks.forEach(function (item) {
+        const [el, err, valid] = item;
+        el.classList.toggle("is-valid", valid);
+        el.classList.toggle("is-invalid", !valid);
+        err.classList.toggle("show", !valid);
+        if (!valid) ok = false;
+      });
+      vOk.classList.toggle("show", ok);
+    });
+  </script>
+</body>
+</html>
