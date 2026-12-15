@@ -21,7 +21,9 @@
 
   let saved = "light";
   try {
-    saved = localStorage.getItem("tvu_bs_theme") || "light";
+    const paramTheme = new URLSearchParams(window.location.search).get("theme");
+    const stored = paramTheme || localStorage.getItem("tvu_bs_theme");
+    saved = stored === "dark" ? "dark" : "light";
   } catch (e) {}
   applyTheme(saved);
 

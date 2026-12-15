@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đánh giá & So sánh - Học Bootstrap 5.3 - TVU</title>
+  <title>Đánh giá &amp; So sánh - Học Bootstrap 5.3 - TVU</title>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -35,7 +35,7 @@
             <li class="nav-item"><a class="nav-link" href="grid.html"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Hệ thống Lưới</a></li>
             <li class="nav-item"><a class="nav-link" href="components.html"><i class="bi bi-layers-fill me-1"></i>Thành phần UI</a></li>
             <li class="nav-item"><a class="nav-link" href="utilities.html"><i class="bi bi-sliders me-1"></i>Lớp Tiện ích</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-1"></i>Đánh giá & So sánh</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-1"></i>Đánh giá &amp; So sánh</a></li>
           </ul>
         </div>
       </div>
@@ -59,7 +59,7 @@
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="grid.html"><i class="bi bi-grid-3x3-gap-fill me-2"></i><span>1. Hệ thống Lưới</span></a>
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="components.html"><i class="bi bi-layers-fill me-2"></i><span>2. Thành phần UI</span></a>
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="utilities.html"><i class="bi bi-sliders me-2"></i><span>3. Lớp Tiện ích</span></a>
-              <a class="list-group-item list-group-item-action d-flex align-items-center active" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-2"></i><span>4. Đánh giá & So sánh</span></a>
+              <a class="list-group-item list-group-item-action d-flex align-items-center active" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-2"></i><span>4. Đánh giá &amp; So sánh</span></a>
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="feedback.html"><i class="bi bi-chat-square-quote-fill me-2"></i><span>5. Thực hành Form</span></a>
             </div>
             <div class="surface-subtle p-3 mt-3 small">
@@ -74,6 +74,12 @@
       </aside>
 
       <main class="col-12 col-lg-9">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bài 4: Đánh giá &amp; So sánh</li>
+          </ol>
+        </nav>
         <section class="mb-4">
           <h1 class="h3 fw-bold mb-2">Bài 4: Đánh giá và Đối chiếu Công nghệ</h1>
           <p class="text-muted mb-3">
@@ -207,7 +213,6 @@
             </div>
           </div>
         </section>
-
 
         <section class="mb-4" id="benchmarkSection">
           <h2 class="section-heading">4. Đo đếm định lượng thực tế &amp; Đối chứng trực tiếp CSS3/JS Thuần</h2>
@@ -537,25 +542,25 @@
 &lt;body&gt;
   &lt;nav class=&quot;v-navbar&quot;&gt;
     &lt;div class=&quot;container v-nav-inner&quot;&gt;
-      &lt;a class=&quot;v-brand&quot; href=&quot;benchmark.html&quot;&gt;VANILLA CSS3 + JS DEMO (0% BOOTSTRAP)&lt;/a&gt;
+      &lt;a class=&quot;v-brand&quot; href=&quot;#vHero&quot;&gt;VANILLA CSS3 + JS DEMO (0% BOOTSTRAP)&lt;/a&gt;
       &lt;button class=&quot;v-toggler&quot; id=&quot;vMenuBtn&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot;&gt;☰ Menu&lt;/button&gt;
       &lt;ul class=&quot;v-menu&quot; id=&quot;vMenuList&quot;&gt;
-        &lt;li&gt;&lt;a href=&quot;benchmark.html&quot;&gt;← Quay lại Trang Đối chứng&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href=&quot;../../index.html&quot;&gt;Trang chủ Bootstrap 5.3&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#vCards&quot;&gt;Lưới 3 thẻ&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href=&quot;#vForm&quot;&gt;Biểu mẫu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;../../index.html&quot; target=&quot;_top&quot;&gt;Trang chủ Bootstrap 5.3&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/div&gt;
   &lt;/nav&gt;
 
   &lt;main class=&quot;container&quot;&gt;
-    &lt;section class=&quot;v-hero&quot;&gt;
+    &lt;section class=&quot;v-hero&quot; id=&quot;vHero&quot;&gt;
       &lt;span class=&quot;v-badge&quot;&gt;Bằng chứng thực nghiệm đối chứng trực tiếp&lt;/span&gt;
       &lt;h1&gt;Giao diện Responsive viết 100% bằng CSS3 &amp;amp; JavaScript Thuần&lt;/h1&gt;
       &lt;p&gt;Trang này không nhúng bất kỳ tệp CSS/JS nào của Bootstrap. Toàn bộ Navbar thu gọn, lưới 3 thẻ đa thiết bị, hộp thoại Modal và kiểm tra hợp lệ Form đều phải tự viết thủ công.&lt;/p&gt;
       &lt;button class=&quot;v-btn v-btn-outline&quot; id=&quot;openVanillaModal&quot; type=&quot;button&quot;&gt;Mở Hộp thoại Modal (JS thuần)&lt;/button&gt;
     &lt;/section&gt;
 
-    &lt;h2 class=&quot;v-section-title&quot;&gt;1. Lưới 3 thẻ Responsive viết bằng Flexbox &amp;amp; @media thủ công&lt;/h2&gt;
+    &lt;h2 class=&quot;v-section-title&quot; id=&quot;vCards&quot;&gt;1. Lưới 3 thẻ Responsive viết bằng Flexbox &amp;amp; @media thủ công&lt;/h2&gt;
     &lt;div class=&quot;v-row&quot;&gt;
       &lt;div class=&quot;v-col&quot;&gt;
         &lt;article class=&quot;v-card&quot;&gt;
@@ -587,7 +592,7 @@
           &lt;div class=&quot;v-card-body&quot;&gt;
             &lt;div&gt;
               &lt;h3&gt;Thẻ 3: Chi phí bảo trì cao hơn&lt;/h3&gt;
-              &lt;p&gt;Tổng cộng riêng một trang đơn giản này đã cần hơn 200 dòng CSS và 60 dòng JavaScript viết tay.&lt;/p&gt;
+              &lt;p&gt;Tổng cộng riêng một trang đơn giản này đã cần 246 dòng CSS và 50 dòng JavaScript viết tay.&lt;/p&gt;
             &lt;/div&gt;
             &lt;button class=&quot;v-btn&quot; type=&quot;button&quot; onclick=&quot;openModalWith(&#x27;Thẻ 3: Tổng chi phí mã lệnh cao gấp nhiều lần so với Bootstrap 5.3&#x27;)&quot;&gt;Xem chi tiết&lt;/button&gt;
           &lt;/div&gt;
@@ -655,7 +660,7 @@
     const backdrop = document.getElementById(&quot;vModalBackdrop&quot;);
     const modalText = document.getElementById(&quot;vModalText&quot;);
     function openModalWith(msg) {
-      if (msg) modalText.innerHTML = msg;
+      if (msg) modalText.textContent = msg;
       backdrop.classList.add(&quot;open&quot;);
       backdrop.setAttribute(&quot;aria-hidden&quot;, &quot;false&quot;);
     }
@@ -726,6 +731,5 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../JS/main.js"></script>
-  
 </body>
 </html>

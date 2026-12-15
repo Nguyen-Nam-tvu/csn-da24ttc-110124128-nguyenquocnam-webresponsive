@@ -35,7 +35,7 @@
             <li class="nav-item"><a class="nav-link" href="grid.html"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Hệ thống Lưới</a></li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="components.html"><i class="bi bi-layers-fill me-1"></i>Thành phần UI</a></li>
             <li class="nav-item"><a class="nav-link" href="utilities.html"><i class="bi bi-sliders me-1"></i>Lớp Tiện ích</a></li>
-            <li class="nav-item"><a class="nav-link" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-1"></i>Đánh giá & So sánh</a></li>
+            <li class="nav-item"><a class="nav-link" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-1"></i>Đánh giá &amp; So sánh</a></li>
           </ul>
         </div>
       </div>
@@ -59,7 +59,7 @@
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="grid.html"><i class="bi bi-grid-3x3-gap-fill me-2"></i><span>1. Hệ thống Lưới</span></a>
               <a class="list-group-item list-group-item-action d-flex align-items-center active" href="components.html"><i class="bi bi-layers-fill me-2"></i><span>2. Thành phần UI</span></a>
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="utilities.html"><i class="bi bi-sliders me-2"></i><span>3. Lớp Tiện ích</span></a>
-              <a class="list-group-item list-group-item-action d-flex align-items-center" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-2"></i><span>4. Đánh giá & So sánh</span></a>
+              <a class="list-group-item list-group-item-action d-flex align-items-center" href="evaluation.html"><i class="bi bi-bar-chart-line-fill me-2"></i><span>4. Đánh giá &amp; So sánh</span></a>
               <a class="list-group-item list-group-item-action d-flex align-items-center" href="feedback.html"><i class="bi bi-chat-square-quote-fill me-2"></i><span>5. Thực hành Form</span></a>
             </div>
             <div class="surface-subtle p-3 mt-3 small">
@@ -74,6 +74,12 @@
       </aside>
 
       <main class="col-12 col-lg-9">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bài 2: Thành phần Giao diện UI</li>
+          </ol>
+        </nav>
         <section class="mb-4">
           <h1 class="h3 fw-bold mb-2">Bài 2: Hệ thống Thành phần Giao diện (UI Components)</h1>
           <p class="text-muted mb-3">
@@ -127,11 +133,14 @@
                       <p class="card-text small text-muted">Thay thế hoàn toàn Panel, Well và Thumbnail của Bootstrap 3; tự động cân bằng chiều cao các cột trong cùng một hàng.</p>
                     </div>
                     <div class="d-flex flex-wrap gap-2 mt-2">
-                      <button class="btn btn-primary btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#demoModal">
-                        <i class="bi bi-window-stack me-1"></i>Mở Hộp thoại Modal
+                      <button class="btn btn-primary btn-sm fw-semibold" type="button" data-bs-toggle="modal" data-bs-target="#demoModal">
+                        <i class="bi bi-window-stack me-1"></i>Mở Modal
                       </button>
-                      <button class="btn btn-outline-primary btn-sm fw-semibold" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">
-                        <i class="bi bi-layout-sidebar-reverse me-1"></i>Mở Ngăn kéo Offcanvas
+                      <button class="btn btn-outline-primary btn-sm fw-semibold" type="button" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">
+                        <i class="bi bi-layout-sidebar-reverse me-1"></i>Mở Offcanvas
+                      </button>
+                      <button class="btn btn-outline-success btn-sm fw-semibold" type="button" onclick="showTvuToast('Đã kích hoạt thành phần Bootstrap 5.3 Toast thành công!')">
+                        <i class="bi bi-bell-fill me-1"></i>Hiện Toast
                       </button>
                     </div>
                   </div>
@@ -146,7 +155,7 @@
                     </div>
                     <div class="small fw-semibold mb-1">Tiến độ hoàn thành khóa học: <span id="progVal">80%</span></div>
                     <div class="progress mb-2" style="height: 16px;">
-                      <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="demoProgBar" role="progressbar" style="width: 80%">80%</div>
+                      <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="demoProgBar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%">80%</div>
                     </div>
                   </div>
                   <div class="d-flex gap-2">
@@ -163,9 +172,9 @@
         </section>
 
         <section class="mb-4">
-          <h2 class="section-heading">2. Thực hành Khối thu gọn (.accordion)</h2>
+          <h2 class="section-heading">2. Thực hành Khối thu gọn (.accordion) &amp; Thẻ chuyển đổi (.nav-tabs)</h2>
           <div class="content-card">
-            <div class="accordion" id="bsAccordion">
+            <div class="accordion mb-3" id="bsAccordion">
               <div class="accordion-item">
                 <h2 class="accordion-header">
                   <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#acc1">
@@ -191,9 +200,33 @@
                 </div>
               </div>
             </div>
+            <div class="surface-subtle p-3">
+              <div class="small fw-bold text-primary mb-2"><i class="bi bi-folder2-open me-1"></i>Chuyển đổi khung nội dung tại chỗ bằng Navs &amp; Tabs (<code>data-bs-toggle="tab"</code>)</div>
+              <ul class="nav nav-tabs mb-2" id="demoTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active small fw-semibold py-1" id="tab-html-btn" data-bs-toggle="tab" data-bs-target="#tab-html" type="button" role="tab" aria-controls="tab-html" aria-selected="true">HTML5 Ngữ nghĩa</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link small fw-semibold py-1" id="tab-bs-btn" data-bs-toggle="tab" data-bs-target="#tab-bs" type="button" role="tab" aria-controls="tab-bs" aria-selected="false">Bootstrap 5.3 API</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link small fw-semibold py-1" id="tab-aria-btn" data-bs-toggle="tab" data-bs-target="#tab-aria" type="button" role="tab" aria-controls="tab-aria" aria-selected="false">Chuẩn WAI-ARIA</button>
+                </li>
+              </ul>
+              <div class="tab-content small">
+                <div class="tab-pane fade show active" id="tab-html" role="tabpanel" aria-labelledby="tab-html-btn">
+                  Sử dụng thẻ <code>&lt;header&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> và <code>&lt;article&gt;</code> giúp tối ưu SEO và khả năng đọc mã nguồn.
+                </div>
+                <div class="tab-pane fade" id="tab-bs" role="tabpanel" aria-labelledby="tab-bs-btn">
+                  Thành phần <code>.nav-tabs</code> chuyển đổi nội dung mượt mà qua <code>data-bs-toggle="tab"</code> mà không cần viết thêm bất kỳ dòng JavaScript nào.
+                </div>
+                <div class="tab-pane fade" id="tab-aria" role="tabpanel" aria-labelledby="tab-aria-btn">
+                  Bootstrap tự động cập nhật <code>aria-selected</code>, <code>aria-expanded</code> và hỗ trợ điều hướng bàn phím cho người dùng trình đọc màn hình.
+                </div>
+              </div>
+            </div>
           </div>
         </section>
-
 
         <section class="mb-4">
           <h2 class="section-heading">3. Thực hành Băng chuyền hình ảnh (.carousel)</h2>
@@ -247,7 +280,6 @@
           </div>
         </section>
 
-
         <section class="mb-4" id="showcaseSection">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
             <h2 class="section-heading mb-0">4. Ứng dụng thực tế: Cổng Khóa học CNTT TVU (.card + .ratio-16x9)</h2>
@@ -279,7 +311,7 @@
               <div class="col-12 col-md-6 col-xl-4 course-item" data-category="web" data-title="Thiết kế Web Responsive Bootstrap 5 HTML5 CSS3">
                 <article class="card h-100 shadow-sm border">
                   <div class="ratio ratio-16x9 overflow-hidden">
-                    <img src="../IMG/course-web.png" class="img-fluid object-fit-cover" alt="Thiết kế Web Responsive">
+                    <img src="../IMG/course-web.png" class="img-fluid object-fit-cover" loading="lazy" alt="Thiết kế Web Responsive">
                   </div>
                   <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -290,7 +322,7 @@
                     <p class="small text-muted mb-3 flex-grow-1">Làm chủ hệ thống lưới 12 cột, Breakpoints Mobile-First và Dark Mode.</p>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-primary flex-grow-1 fw-semibold" type="button" onclick="openCourseDetail('Thiết kế Web Responsive với Bootstrap 5.3', '45 tiết (30 LT + 15 TH)', 'Cung cấp nền tảng vững chắc về HTML5, CSS3 Flexbox/Grid và kiến trúc Bootstrap 5.3 để xây dựng giao diện thích ứng đa thiết bị.')">Chi tiết</button>
-                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" onclick="toggleSaveCourse('Thiết kế Web Responsive với Bootstrap 5.3', this)"><i class="bi bi-heart"></i></button>
+                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" aria-label="Lưu khóa học" onclick="toggleSaveCourse('Thiết kế Web Responsive với Bootstrap 5.3', this)"><i class="bi bi-heart"></i></button>
                     </div>
                   </div>
                 </article>
@@ -298,7 +330,7 @@
               <div class="col-12 col-md-6 col-xl-4 course-item" data-category="web" data-title="Lập trình JavaScript ES6 DOM API">
                 <article class="card h-100 shadow-sm border">
                   <div class="ratio ratio-16x9 overflow-hidden">
-                    <img src="../IMG/course-js.png" class="img-fluid object-fit-cover" alt="JavaScript ES6 và DOM">
+                    <img src="../IMG/course-js.png" class="img-fluid object-fit-cover" loading="lazy" alt="JavaScript ES6 và DOM">
                   </div>
                   <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -309,7 +341,7 @@
                     <p class="small text-muted mb-3 flex-grow-1">Xử lý sự kiện, kiểm tra hợp lệ biểu mẫu và LocalStorage hiện đại.</p>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-primary flex-grow-1 fw-semibold" type="button" onclick="openCourseDetail('JavaScript ES6+ & Tương tác DOM', '45 tiết (25 LT + 20 TH)', 'Hướng dẫn lập trình phía máy khách bằng JavaScript thuần ES6+, kết hợp nhịp nhàng cùng Bootstrap 5.3 không cần jQuery.')">Chi tiết</button>
-                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" onclick="toggleSaveCourse('JavaScript ES6+ & Tương tác DOM', this)"><i class="bi bi-heart"></i></button>
+                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" aria-label="Lưu khóa học" onclick="toggleSaveCourse('JavaScript ES6+ & Tương tác DOM', this)"><i class="bi bi-heart"></i></button>
                     </div>
                   </div>
                 </article>
@@ -317,7 +349,7 @@
               <div class="col-12 col-md-6 col-xl-4 course-item" data-category="mobile" data-title="Tối ưu Giao diện Mobile-First đa thiết bị">
                 <article class="card h-100 shadow-sm border">
                   <div class="ratio ratio-16x9 overflow-hidden">
-                    <img src="../IMG/course-mobile.png" class="img-fluid object-fit-cover" alt="Mobile-First UI">
+                    <img src="../IMG/course-mobile.png" class="img-fluid object-fit-cover" loading="lazy" alt="Mobile-First UI">
                   </div>
                   <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -328,7 +360,7 @@
                     <p class="small text-muted mb-3 flex-grow-1">Thiết kế ưu tiên màn hình nhỏ từ 360px, xử lý ảnh thích ứng và bảng cuộn ngang.</p>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-primary flex-grow-1 fw-semibold" type="button" onclick="openCourseDetail('Tối ưu Giao diện Mobile-First', '30 tiết (15 LT + 15 TH)', 'Thực hành thiết kế từ màn hình điện thoại mở rộng lên máy tính bảng và máy tính để bàn bằng @media min-width.')">Chi tiết</button>
-                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" onclick="toggleSaveCourse('Tối ưu Giao diện Mobile-First', this)"><i class="bi bi-heart"></i></button>
+                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" aria-label="Lưu khóa học" onclick="toggleSaveCourse('Tối ưu Giao diện Mobile-First', this)"><i class="bi bi-heart"></i></button>
                     </div>
                   </div>
                 </article>
@@ -336,7 +368,7 @@
               <div class="col-12 col-md-6 col-xl-4 course-item" data-category="mobile" data-title="Thiết kế UI UX và chuẩn tương phản WCAG">
                 <article class="card h-100 shadow-sm border">
                   <div class="ratio ratio-16x9 overflow-hidden">
-                    <img src="../IMG/course-ux.png" class="img-fluid object-fit-cover" alt="UI UX và WCAG">
+                    <img src="../IMG/course-ux.png" class="img-fluid object-fit-cover" loading="lazy" alt="UI UX và WCAG">
                   </div>
                   <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -347,7 +379,7 @@
                     <p class="small text-muted mb-3 flex-grow-1">Xây dựng hệ thống màu Light/Dark Mode đạt chuẩn dễ đọc WCAG AA.</p>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-primary flex-grow-1 fw-semibold" type="button" onclick="openCourseDetail('Thiết kế UI/UX & Tương phản WCAG', '30 tiết (15 LT + 15 TH)', 'Trang bị kỹ năng kiểm tra độ tương phản chữ/nền, bố cục trực quan và tối ưu trải nghiệm người dùng trên đa thiết bị.')">Chi tiết</button>
-                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" onclick="toggleSaveCourse('Thiết kế UI/UX & Tương phản WCAG', this)"><i class="bi bi-heart"></i></button>
+                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" aria-label="Lưu khóa học" onclick="toggleSaveCourse('Thiết kế UI/UX & Tương phản WCAG', this)"><i class="bi bi-heart"></i></button>
                     </div>
                   </div>
                 </article>
@@ -355,7 +387,7 @@
               <div class="col-12 col-md-6 col-xl-4 course-item" data-category="tech" data-title="Quản trị mã nguồn Git và GitHub Pages">
                 <article class="card h-100 shadow-sm border">
                   <div class="ratio ratio-16x9 overflow-hidden">
-                    <img src="../IMG/course-git.png" class="img-fluid object-fit-cover" alt="Git và GitHub Pages">
+                    <img src="../IMG/course-git.png" class="img-fluid object-fit-cover" loading="lazy" alt="Git và GitHub Pages">
                   </div>
                   <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -366,7 +398,7 @@
                     <p class="small text-muted mb-3 flex-grow-1">Tổ chức cây thư mục đồ án chuẩn Khoa CNTT TVU và xuất bản Web trực tuyến.</p>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-primary flex-grow-1 fw-semibold" type="button" onclick="openCourseDetail('Quản trị Mã nguồn Git & GitHub Pages', '15 tiết (Thực hành)', 'Hướng dẫn tạo Repository chuẩn cú pháp, cập nhật README.md, làm việc nhóm và triển khai GitHub Pages tự động.')">Chi tiết</button>
-                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" onclick="toggleSaveCourse('Quản trị Mã nguồn Git & GitHub Pages', this)"><i class="bi bi-heart"></i></button>
+                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" aria-label="Lưu khóa học" onclick="toggleSaveCourse('Quản trị Mã nguồn Git & GitHub Pages', this)"><i class="bi bi-heart"></i></button>
                     </div>
                   </div>
                 </article>
@@ -374,7 +406,7 @@
               <div class="col-12 col-md-6 col-xl-4 course-item" data-category="tech" data-title="Ứng dụng AI và Phân tích dữ liệu">
                 <article class="card h-100 shadow-sm border">
                   <div class="ratio ratio-16x9 overflow-hidden">
-                    <img src="../IMG/course-ai.png" class="img-fluid object-fit-cover" alt="Ứng dụng AI">
+                    <img src="../IMG/course-ai.png" class="img-fluid object-fit-cover" loading="lazy" alt="Ứng dụng AI">
                   </div>
                   <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -385,7 +417,7 @@
                     <p class="small text-muted mb-3 flex-grow-1">Tích hợp trực quan hóa dữ liệu và giao diện web hiện đại phục vụ học tập.</p>
                     <div class="d-flex gap-2">
                       <button class="btn btn-sm btn-primary flex-grow-1 fw-semibold" type="button" onclick="openCourseDetail('Nhập môn Trí tuệ nhân tạo & Dữ liệu', '45 tiết (30 LT + 15 TH)', 'Giới thiệu quy trình kết nối mô hình học máy với giao diện web responsive nhằm phục vụ người dùng cuối.')">Chi tiết</button>
-                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" onclick="toggleSaveCourse('Nhập môn Trí tuệ nhân tạo & Dữ liệu', this)"><i class="bi bi-heart"></i></button>
+                      <button class="btn btn-sm btn-outline-danger" type="button" title="Lưu khóa học" aria-label="Lưu khóa học" onclick="toggleSaveCourse('Nhập môn Trí tuệ nhân tạo & Dữ liệu', this)"><i class="bi bi-heart"></i></button>
                     </div>
                   </div>
                 </article>
@@ -413,35 +445,32 @@
       <p class="small mb-0 text-warning fw-semibold">Sinh viên thực hiện: Nguyễn Quốc Nam (110124128) - Lớp DA24TTC - GVHD: TS. Đoàn Phước Miền</p>
     </div>
   </footer>
-
-
-<div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h5 class="modal-title fw-bold">Hộp thoại Bootstrap 5.3 Modal</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
-              </div>
-              <div class="modal-body small">
-                Hộp thoại nổi tự động căn giữa màn hình, làm mờ nền phía sau và hỗ trợ đóng bằng phím <code>Esc</code> theo chuẩn WAI-ARIA.
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
-              </div>
-            </div>
-          </div>
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Hộp thoại Bootstrap 5.3 Modal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
         </div>
-
-<div class="offcanvas offcanvas-end" tabindex="-1" id="demoOffcanvas">
-          <div class="offcanvas-header border-bottom">
-            <h5 class="offcanvas-title fw-bold">Ngăn kéo trượt Offcanvas</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
-          </div>
-          <div class="offcanvas-body small">
-            <p>Thành phần <code>.offcanvas</code> mới trong Bootstrap 5 giúp tạo menu điều hướng di động, bộ lọc sản phẩm hoặc giỏ hàng trượt mượt mà từ 4 cạnh màn hình.</p>
-          </div>
+        <div class="modal-body small">
+          Hộp thoại nổi tự động căn giữa màn hình, làm mờ nền phía sau và hỗ trợ đóng bằng phím <code>Esc</code> theo chuẩn WAI-ARIA.
         </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="demoOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold">Ngăn kéo trượt Offcanvas</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <p>Thành phần <code>.offcanvas</code> mới trong Bootstrap 5 giúp tạo menu điều hướng di động, bộ lọc sản phẩm hoặc giỏ hàng trượt mượt mà từ 4 cạnh màn hình.</p>
+    </div>
+  </div>
 
   <div class="modal fade" id="courseDetailModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -472,10 +501,18 @@
     </div>
   </div>
 
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="tvuLiveToast" class="toast align-items-center text-bg-primary border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small fw-semibold" id="tvuToastMsg">Thông báo từ Bootstrap 5.3 Toast!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng thông báo"></button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../JS/main.js"></script>
   <script>
-
     window.setProgress = function (val, btn) {
       const bar = document.getElementById("demoProgBar");
       const label = document.getElementById("progVal");
@@ -493,7 +530,6 @@
       }
     };
 
-
     let currentFilter = "all";
     const savedSet = new Set();
     function applyCourseFilter() {
@@ -502,8 +538,8 @@
       let visible = 0;
       items.forEach(function (el) {
         const cat = el.getAttribute("data-category");
-        const title = (el.getAttribute("data-title") || "").toLowerCase();
-        const match = (currentFilter === "all" || cat === currentFilter) && (!q || title.includes(q));
+        const searchable = ((el.getAttribute("data-title") || "") + " " + (el.textContent || "")).toLowerCase();
+        const match = (currentFilter === "all" || cat === currentFilter) && (!q || searchable.includes(q));
         el.classList.toggle("d-none", !match);
         if (match) visible++;
       });
@@ -527,19 +563,28 @@
       document.getElementById("cdTitle").textContent = title;
       document.getElementById("cdDuration").textContent = dur;
       document.getElementById("cdDesc").textContent = desc;
-      new bootstrap.Modal(document.getElementById("courseDetailModal")).show();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("courseDetailModal")).show();
     };
+    window.showTvuToast = function (msg) {
+      const toastEl = document.getElementById("tvuLiveToast");
+      const msgEl = document.getElementById("tvuToastMsg");
+      if (msgEl && msg) msgEl.textContent = msg;
+      if (toastEl) bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2600 }).show();
+    };
+
     window.toggleSaveCourse = function (name, btn) {
       if (savedSet.has(name)) {
         savedSet.delete(name);
         btn.classList.remove("btn-danger");
         btn.classList.add("btn-outline-danger");
         btn.innerHTML = '<i class="bi bi-heart"></i>';
+        window.showTvuToast('Đã bỏ lưu: ' + name);
       } else {
         savedSet.add(name);
         btn.classList.remove("btn-outline-danger");
         btn.classList.add("btn-danger");
         btn.innerHTML = '<i class="bi bi-heart-fill"></i>';
+        window.showTvuToast('Đã lưu vào mục Quan tâm: ' + name);
       }
       document.getElementById("savedCount").textContent = savedSet.size;
       const list = document.getElementById("savedList");
@@ -552,7 +597,6 @@
       });
       document.getElementById("savedEmptyMsg").classList.toggle("d-none", savedSet.size > 0);
     };
-
   </script>
 </body>
 </html>

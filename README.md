@@ -14,10 +14,10 @@
 
 ## 3. Cấu trúc 6 chuyên trang theo Đề cương chi tiết
 - `index.html`: Trang chủ — Tổng quan RWD, 3 trụ cột Bootstrap 5.3 và tiến trình phát triển các phiên bản.
-- `scr/HTML/grid.html`: Bài 1 — Hệ thống Lưới 12 cột và Bộ đo Viewport & Breakpoint thời gian thực.
-- `scr/HTML/components.html`: Bài 2 — Thành phần UI (`Card`, `Modal`, `Offcanvas`, `Accordion`, `Carousel`, `Progress`) kèm khối **Ứng dụng thực tế: Cổng Khóa học CNTT TVU** (sử dụng 6 ảnh `scr/IMG/`, lọc danh mục, tìm kiếm).
-- `scr/HTML/utilities.html`: Bài 3 — Hệ thống Lớp Tiện ích và Bàn thử nghiệm Utility trực tiếp.
+- `scr/HTML/grid.html`: Bài 1 — Hệ thống Lưới 12 cột, Bộ đo Viewport & Breakpoint thời gian thực, chuyển đổi cấu hình cột và khoảng rãnh Gutter (`.g-1`, `.g-3`, `.g-5`).
+- `scr/HTML/components.html`: Bài 2 — Thành phần UI (`Breadcrumb`, `Card`, `Modal`, `Offcanvas`, `Toast`, `Accordion`, `Navs & Tabs`, `Carousel`, `Progress`) kèm khối **Ứng dụng thực tế: Cổng Khóa học CNTT TVU** (6 ảnh `scr/IMG/` với `loading="lazy"`, lọc danh mục, tìm kiếm, lưu khóa học).
+- `scr/HTML/utilities.html`: Bài 3 — Hệ thống Lớp Tiện ích, Bàn thử nghiệm Utility trực tiếp và thực hành Display Responsive (`.d-none`/`.d-md-block`/`.d-lg-block`), Flexbox, màu ngữ nghĩa và định vị huy hiệu.
 - `scr/HTML/evaluation.html`: Bài 4 — Đánh giá, đối chiếu các phiên bản Bootstrap, đo đếm định lượng thực tế (31 so với 296 dòng = giảm 89,5%) và khung xem trước đối chứng **CSS3/JS Thuần (0% Bootstrap)**.
-- `scr/HTML/feedback.html`: Bài 5 — Thực hành Biểu mẫu kiểm tra hợp lệ và Danh mục tài liệu chuẩn IEEE.
-- `scr/CSS/style.css` & `scr/JS/main.js`: Hệ thống biến màu chủ đạo TVU và kịch bản dùng chung chế độ Sáng/Tối.
+- `scr/HTML/feedback.html`: Bài 5 — Thực hành Biểu mẫu nhãn nổi (`.form-floating`), kiểm tra hợp lệ (`.needs-validation`) và Danh mục tài liệu chuẩn IEEE.
+- `scr/CSS/style.css` & `scr/JS/main.js`: Hệ thống biến màu chủ đạo TVU chuẩn tương phản WCAG và kịch bản dùng chung chế độ Sáng/Tối.
 - `progress-report/`, `setup/`, `thesis/`: Báo cáo tiến độ, tệp cài đặt và quyển báo cáo đồ án.
