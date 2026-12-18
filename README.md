@@ -27,4 +27,4 @@
 - `thesis/doc/`: Bản Word quyển báo cáo (`CuonBaoCaoCSN.docx`), đề cương chi tiết và báo cáo tiến độ.
 - `thesis/pdf/`: Bản PDF quyển báo cáo (`CuonBaoCaoCSN.pdf`), đề cương chi tiết và Poster (`Poster.pdf`).
 - `thesis/abs/`: Slide trình chiếu bảo vệ đồ án (`Slide_BaoCaoCSN.pptx`).
-- `thesis/refs/`: Danh mục 10 tài liệu tham khảo chuẩn IEEE (`00_DanhMuc_TaiLieuThamKhao_IEEE.pdf`, `references.bib`), 6 phiếu tóm tắt tham khảo (`[01]`–`[06]`) và 4 tài liệu mở toàn văn PDF (`[07]`–`[10]`).
+- `thesis/refs/`: Bộ 10 tài liệu tham khảo chuẩn trích dẫn IEEE (`[01]`–`[10]`, nêu rõ nội dung trích tham khảo và vị trí sử dụng trong báo cáo).
